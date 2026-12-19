@@ -3,7 +3,7 @@ import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import { onAuthStateChanged, signInAnonymously } from "firebase/auth";
 import { auth } from "./services/firebase";
 import DecksPage from "./pages/DecksPage";
-import CreateDeckPage from "./pages/CreateDeckPage";
+import CreateDeckPage from "./pages/CreateDeckpage";
 import StudyPage from "./pages/StudyPage";
 
 export default function App() {
