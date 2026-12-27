@@ -1,3 +1,4 @@
+import FlashCard from "../components/FlashCard";
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { getCards } from "../services/deckService";
@@ -66,25 +67,16 @@ export default function StudyPage() {
         Card {index + 1} of {cards.length}
       </p>
 
-      <div
-        onClick={() => setFlipped(!flipped)}
-        style={{
-          border: "1px solid #888",
-          borderRadius: 12,
-          padding: 32,
-          minHeight: 160,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          cursor: "pointer",
-          fontSize: 20,
-        }}
-      >
-        {flipped ? card.answer : card.question}
-      </div>
-      <p style={{ opacity: 0.6 }}>
-        {flipped ? "Answer" : "Question (click to flip)"}
-      </p>
+     
+      <FlashCard
+  question={card.question}
+  answer={card.answer}
+  flipped={flipped}
+  onFlip={() => setFlipped(!flipped)}
+/>
+<p style={{ opacity: 0.6 }}>
+  {flipped ? "Answer" : "Question (click to flip)"}
+</p>
 
       {flipped && (
         <div style={{ display: "flex", gap: 12, justifyContent: "center" }}>

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import { onAuthStateChanged, signInAnonymously } from "firebase/auth";
 import { auth } from "./services/firebase";
+import "./App.css";
 import DecksPage from "./pages/DecksPage";
 import CreateDeckPage from "./pages/CreateDeckpage";
 import StudyPage from "./pages/StudyPage";
