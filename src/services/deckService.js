@@ -18,7 +18,7 @@ function cardsRef(deckId) {
   return collection(db, "users", auth.currentUser.uid, "decks", deckId, "cards");
 }
 
-// Deck + uske saare cards save karo
+// Save the deck and all of its cards
 export async function saveDeck(title, cards) {
   const deckDoc = await addDoc(decksRef(), {
     title,
@@ -36,20 +36,20 @@ export async function saveDeck(title, cards) {
   return deckDoc.id;
 }
 
-// Saare decks lao (naye pehle)
+// Get all decks (newest first)
 export async function getDecks() {
   const q = query(decksRef(), orderBy("createdAt", "desc"));
   const snap = await getDocs(q);
   return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
 }
 
-// Ek deck ke saare cards lao
+// Get all cards for a deck
 export async function getCards(deckId) {
   const snap = await getDocs(cardsRef(deckId));
   return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
 }
 
-// Deck aur uske cards delete karo
+// Delete the deck and all of its cards
 export async function deleteDeck(deckId) {
   const snap = await getDocs(cardsRef(deckId));
   const batch = writeBatch(db);
